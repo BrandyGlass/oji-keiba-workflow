@@ -9,7 +9,6 @@
     "status": {
       "enum": [
         "暫定",
-        "確定",
         "保留"
       ]
     },
@@ -426,18 +425,10 @@
           "minLength": 1
         },
         "confirmed_at": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "minLength": 1
+          "type": "null"
         },
         "storage": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "minLength": 1
+          "type": "null"
         },
         "abc_status": {
           "type": [
@@ -555,90 +546,5 @@
     "sources",
     "purchase_status"
   ],
-  "additionalProperties": false,
-  "allOf": [
-    {
-      "if": {
-        "properties": {
-          "status": {
-            "const": "確定"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "horses": {
-            "minItems": 1
-          },
-          "sources": {
-            "minItems": 1
-          },
-          "sections": {
-            "properties": {
-              "1": {
-                "type": "string",
-                "minLength": 1
-              },
-              "2": {
-                "type": "string",
-                "minLength": 1
-              },
-              "3": {
-                "type": "string",
-                "minLength": 1
-              },
-              "4": {
-                "type": "string",
-                "minLength": 1
-              },
-              "5": {
-                "type": "string",
-                "minLength": 1
-              },
-              "6": {
-                "type": "string",
-                "minLength": 1
-              },
-              "7": {
-                "type": "string",
-                "minLength": 1
-              },
-              "8": {
-                "type": "string",
-                "minLength": 1
-              },
-              "9": {
-                "type": "string",
-                "minLength": 1
-              },
-              "10": {
-                "type": "string",
-                "minLength": 1
-              },
-              "11": {
-                "type": "string",
-                "minLength": 1
-              }
-            }
-          },
-          "handover": {
-            "properties": {
-              "evaluation_version": {
-                "type": "string",
-                "minLength": 1
-              },
-              "confirmed_at": {
-                "type": "string",
-                "minLength": 1
-              },
-              "storage": {
-                "type": "string",
-                "minLength": 1
-              }
-            }
-          }
-        }
-      }
-    }
-  ]
+  "additionalProperties": false
 }
