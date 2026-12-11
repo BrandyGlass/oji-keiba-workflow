@@ -71,7 +71,14 @@
       ]
     },
     "prediction": {
-      "$ref": "prediction.schema.json"
+      "anyOf": [
+        {
+          "$ref": "prediction.schema.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "raw_output_ref": {
       "type": [
@@ -80,10 +87,82 @@
       ]
     },
     "audit": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "format_valid": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "critical_violations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evidence_errors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "review_status": {
+          "enum": [
+            "PENDING",
+            "REVIEWED"
+          ]
+        }
+      },
+      "required": [
+        "format_valid",
+        "critical_violations",
+        "missing_fields",
+        "evidence_errors",
+        "review_status"
+      ],
+      "additionalProperties": false
     },
     "performance": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "input_characters": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "input_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "elapsed_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "required": [
+        "input_characters",
+        "input_tokens",
+        "elapsed_seconds"
+      ],
+      "additionalProperties": false
     },
     "result_ref": {
       "type": [
@@ -93,6 +172,23 @@
     },
     "research_only": {
       "const": true
+    },
+    "outcome": {
+      "enum": [
+        "SUCCESS",
+        "REFUSED",
+        "INVALID_JSON",
+        "REFERENCE_FAILED",
+        "TIMEOUT",
+        "OTHER_FAILURE"
+      ]
+    },
+    "failure_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
     }
   },
   "required": [
@@ -115,7 +211,38 @@
     "audit",
     "performance",
     "result_ref",
-    "research_only"
+    "research_only",
+    "outcome",
+    "failure_reason"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "SUCCESS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "prediction": {
+            "$ref": "prediction.schema.json"
+          },
+          "failure_reason": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "failure_reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
 }
