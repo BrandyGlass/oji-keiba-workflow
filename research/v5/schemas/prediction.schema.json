@@ -1,0 +1,352 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "race_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "暫定",
+        "確定",
+        "保留"
+      ]
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "1": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "2": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "3": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "4": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "5": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "6": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "7": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "8": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "9": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "10": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "11": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "additionalProperties": false
+    },
+    "horses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base": {
+            "enum": [
+              "高い",
+              "標準",
+              "低い",
+              "未確認"
+            ]
+          },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "distance": {
+                "enum": [
+                  "高い",
+                  "標準",
+                  "低い",
+                  "未確認"
+                ]
+              },
+              "course": {
+                "enum": [
+                  "高い",
+                  "標準",
+                  "低い",
+                  "未確認"
+                ]
+              },
+              "surface": {
+                "enum": [
+                  "高い",
+                  "標準",
+                  "低い",
+                  "未確認"
+                ]
+              },
+              "going": {
+                "enum": [
+                  "高い",
+                  "標準",
+                  "低い",
+                  "未確認"
+                ]
+              }
+            },
+            "required": [
+              "distance",
+              "course",
+              "surface",
+              "going"
+            ],
+            "additionalProperties": false
+          },
+          "pace": {
+            "enum": [
+              "高い",
+              "標準",
+              "低い",
+              "未確認"
+            ]
+          },
+          "state": {
+            "enum": [
+              "高い",
+              "標準",
+              "低い",
+              "未確認"
+            ]
+          },
+          "certainty": {
+            "enum": [
+              "確認済み",
+              "一部未確認",
+              "資料不足"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counterEvidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "number",
+          "name",
+          "base",
+          "conditions",
+          "pace",
+          "state",
+          "certainty",
+          "evidence",
+          "counterEvidence",
+          "missing"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "marks": {
+      "type": "object",
+      "properties": {
+        "◎": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "○": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "▲": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "△": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "☆": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "◎",
+        "○",
+        "▲",
+        "△",
+        "☆"
+      ],
+      "additionalProperties": false
+    },
+    "tie_groups": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "ability_gap": {
+      "type": "object",
+      "properties": {
+        "◎－○": {
+          "enum": [
+            "小",
+            "中",
+            "大",
+            null
+          ]
+        },
+        "◎－▲": {
+          "enum": [
+            "小",
+            "中",
+            "大",
+            null
+          ]
+        }
+      },
+      "required": [
+        "◎－○",
+        "◎－▲"
+      ],
+      "additionalProperties": false
+    },
+    "axis_confidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "axis_type": {
+      "enum": [
+        "勝ち切り型",
+        "2着以内型",
+        "馬券内型",
+        "位置取り不安型",
+        "相手まで",
+        "主軸不在",
+        null
+      ]
+    },
+    "handover": {
+      "type": "object"
+    },
+    "audit": {
+      "type": "object"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "purchase_status": {
+      "const": "未判定"
+    }
+  },
+  "required": [
+    "race_id",
+    "status",
+    "sections",
+    "horses",
+    "marks",
+    "tie_groups",
+    "ability_gap",
+    "axis_confidence",
+    "axis_type",
+    "handover",
+    "audit",
+    "sources",
+    "purchase_status"
+  ],
+  "additionalProperties": false
+}
