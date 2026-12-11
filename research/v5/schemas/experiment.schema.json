@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "experiment_id": {
+      "const": "R5-001"
+    },
+    "race_id": {
+      "type": "string"
+    },
+    "method": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    },
+    "trial": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "rules_version": {
+      "const": "4.5.1"
+    },
+    "evaluation_version": {
+      "const": "v1"
+    },
+    "prompt_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "dataset_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "model": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reasoning_setting": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "started_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "completed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "locked_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "market_contact": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prediction": {
+      "$ref": "prediction.schema.json"
+    },
+    "raw_output_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "audit": {
+      "type": "object"
+    },
+    "performance": {
+      "type": "object"
+    },
+    "result_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "research_only": {
+      "const": true
+    }
+  },
+  "required": [
+    "experiment_id",
+    "race_id",
+    "method",
+    "trial",
+    "rules_version",
+    "evaluation_version",
+    "prompt_hash",
+    "dataset_hash",
+    "model",
+    "reasoning_setting",
+    "started_at",
+    "completed_at",
+    "locked_at",
+    "market_contact",
+    "prediction",
+    "raw_output_ref",
+    "audit",
+    "performance",
+    "result_ref",
+    "research_only"
+  ],
+  "additionalProperties": false
+}
