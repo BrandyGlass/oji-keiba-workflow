@@ -1,0 +1,5 @@
+# v0.2.2 research-only release
+2026-12-13. Conditional approval for exploratory pilot only; not formal prediction, purchase, or main trial.
+Archived test-log.txt reports 27/27 unittest cases, 0.165s. Previous REVIEW reported reproduction; this SHIP verifies repository artifacts, not a fresh Python execution. Original 39 tests unavailable. Some negative tests assert any error rather than the intended error; human audit required.
+LAB-039/040/043 accepted per REVIEW; 041/042/044/045 conditional. Linux only verified per prior report; Windows and crash recovery unverified. Keep original inputs and raw outputs separately, backup SQLite, one registry per experiment, predeclare slots and input hashes; changed input is a protocol deviation, never a replacement trial. Free text can contain purchase contamination or unsupported reasons; structural pass is not content pass. Market isolation self-report is not proof. Upper ties require review. No formal rule or app change.
+No new features. Release identity is the immutable commit containing this record and manifest; branch name is convenience only.
