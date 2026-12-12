@@ -1,0 +1,44 @@
+{
+  "run_id": "R5-002-P0-control-v2-03",
+  "order": 1,
+  "method": "P0-control-v2",
+  "trial": 3,
+  "attempt": 1,
+  "recorded_at": "2026-12-12T19:43:58.615179+00:00",
+  "approved_manifest_commit": "4e8381bcd085c6d8c9e88fbc146d543996d3f782",
+  "release_commit": "ad3952e77aaf643a9c4bbb97d38850634a81f2d0",
+  "outcome": "SUCCESS",
+  "outcome_note": "JSON received and parsed; not a validation or content pass.",
+  "raw": {
+    "original_name": "R5-002-P0-control-v2-prediction.json",
+    "sha256": "04a29e9910fa3e2e2508166b97c773988312edcca50f48c47de8bcbfb3df27a3",
+    "bytes": 266923,
+    "archive": "conversation attachment and local copy; not uploaded to GitHub"
+  },
+  "planned_inputs_verified_locally": true,
+  "actual_attachment_identity": null,
+  "scheduled_model": "GPT-6.2",
+  "scheduled_reasoning": "High",
+  "actual_model": null,
+  "actual_reasoning": null,
+  "input_tokens": null,
+  "elapsed_seconds": null,
+  "independence": null,
+  "market_isolation": null,
+  "validation": {
+    "schema_errors": [],
+    "validator_errors": [
+      "purchase stage contamination",
+      "handover axis mismatch"
+    ],
+    "structural_pass": false,
+    "content_review": "PENDING",
+    "notes": [
+      "Purchase undecided in meaning, but literal handover values rejected.",
+      "Handover axis adds provisional qualifier; root classification same in meaning.",
+      "No normalization or retry."
+    ]
+  },
+  "audit_verdict": "PENDING",
+  "research_only": true
+}
