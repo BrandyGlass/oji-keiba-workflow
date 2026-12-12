@@ -1,0 +1,32 @@
+test_axis_conflict (__main__.Checks.test_axis_conflict) ... ok
+test_axis_null (__main__.Checks.test_axis_null) ... ok
+test_axis_refs (__main__.Checks.test_axis_refs) ... ok
+test_bad_grade (__main__.Checks.test_bad_grade) ... ok
+test_bad_ref (__main__.Checks.test_bad_ref) ... ok
+test_candidate_unknown (__main__.Checks.test_candidate_unknown) ... ok
+test_details_missing (__main__.Checks.test_details_missing) ... ok
+test_duplicate_mark (__main__.Checks.test_duplicate_mark) ... ok
+test_duplicate_roster (__main__.Checks.test_duplicate_roster) ... ok
+test_explicit_missing (__main__.Checks.test_explicit_missing) ... ok
+test_fake_lock (__main__.Checks.test_fake_lock) ... ok
+test_finish_missing (__main__.Checks.test_finish_missing) ... ok
+test_gap_no_rival (__main__.Checks.test_gap_no_rival) ... ok
+test_market_contact (__main__.Checks.test_market_contact) ... ok
+test_market_unknown (__main__.Checks.test_market_unknown) ... ok
+test_market_use (__main__.Checks.test_market_use) ... ok
+test_missing_horse (__main__.Checks.test_missing_horse) ... ok
+test_missing_section (__main__.Checks.test_missing_section) ... ok
+test_missing_tie (__main__.Checks.test_missing_tie) ... ok
+test_name_id (__main__.Checks.test_name_id) ... ok
+test_normal (__main__.Checks.test_normal) ... ok
+test_old_format (__main__.Checks.test_old_format) ... ok
+test_purchase (__main__.Checks.test_purchase) ... ok
+test_race_mismatch (__main__.Checks.test_race_mismatch) ... ok
+test_registry (__main__.Checks.test_registry) ... ok
+test_schema (__main__.Checks.test_schema) ... ok
+test_sources (__main__.Checks.test_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.165s
+
+OK
