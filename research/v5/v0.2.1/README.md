@@ -1,0 +1,2 @@
+# v0.2.1
+LAB-027–038 regression fixes. Use v0.2.0 prompts and schema. One dedicated registry directory per experiment; POSIX fcntl required. Validator errors include review flags, not proof of rule violations. No formal adoption. Known limitations: free-text entailment, cross-directory uniqueness, registry corruption and atomic crash recovery not guaranteed.
