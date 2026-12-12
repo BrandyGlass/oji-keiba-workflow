@@ -1,0 +1,45 @@
+{
+  "run_id": "R5-002-P1-v2-05",
+  "order": 2,
+  "method": "P1-v2",
+  "trial": 5,
+  "attempt": 1,
+  "recorded_at": null,
+  "approved_manifest_commit": "4e8381bcd085c6d8c9e88fbc146d543996d3f782",
+  "release_commit": "ad3952e77aaf643a9c4bbb97d38850634a81f2d0",
+  "outcome": "SUCCESS",
+  "outcome_note": "JSON received and parsed; not a validation or content pass. Slot assigned by submission order and matching method.",
+  "raw": {
+    "original_name": "R5-002-P1-v2-prediction.json",
+    "sha256": "efd827d1c307de7ccd2f7126b3905f01ec29a1b250a9d2580837e19913069a1a",
+    "bytes": 198174,
+    "archive": "conversation attachment; not uploaded to GitHub"
+  },
+  "planned_inputs_verified_locally": true,
+  "actual_attachment_identity": null,
+  "scheduled_model": "GPT-6.2",
+  "scheduled_reasoning": "High",
+  "actual_model": null,
+  "actual_reasoning": null,
+  "input_tokens": null,
+  "elapsed_seconds": null,
+  "independence": null,
+  "market_isolation": null,
+  "validation": {
+    "schema_errors": [],
+    "validator_blob": "0b8fcb423f8d334bafac8de61457696ef536a518",
+    "validator_errors": [
+      "purchase stage contamination",
+      "handover axis mismatch"
+    ],
+    "structural_pass": false,
+    "content_review": "PENDING",
+    "notes": [
+      "Purchase undecided in meaning but handover literal values rejected.",
+      "Handover axis adds explanation to matching root classification.",
+      "No normalization or retry."
+    ]
+  },
+  "audit_verdict": "PENDING",
+  "research_only": true
+}
