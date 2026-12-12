@@ -1,0 +1,2 @@
+# v0.2.2 draft
+SQLite registry: output is now a database path, not a JSON file. Use one database per experiment. No migration of old records. Input identity uses sorted content hashes. Windows execution unverified. Missing axis evidence with an explicit missing reason requires human review, not automatic PASS. Original rules and app unchanged. Tests pending.
