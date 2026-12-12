@@ -1,0 +1,1444 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "race_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "暫定",
+        "保留"
+      ]
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "1": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "2": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "3": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "4": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "5": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "6": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "7": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "8": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "9": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "10": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "11": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "additionalProperties": false
+    },
+    "horses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 18
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base": {
+            "enum": [
+              "高い",
+              "標準",
+              "低い",
+              "未確認"
+            ]
+          },
+          "conditions": {
+            "type": "object",
+            "properties": {
+              "distance": {
+                "enum": [
+                  "高い",
+                  "標準",
+                  "低い",
+                  "未確認"
+                ]
+              },
+              "course": {
+                "enum": [
+                  "高い",
+                  "標準",
+                  "低い",
+                  "未確認"
+                ]
+              },
+              "surface": {
+                "enum": [
+                  "高い",
+                  "標準",
+                  "低い",
+                  "未確認"
+                ]
+              },
+              "going": {
+                "enum": [
+                  "高い",
+                  "標準",
+                  "低い",
+                  "未確認"
+                ]
+              }
+            },
+            "required": [
+              "distance",
+              "course",
+              "surface",
+              "going"
+            ],
+            "additionalProperties": false
+          },
+          "pace": {
+            "enum": [
+              "高い",
+              "標準",
+              "低い",
+              "未確認"
+            ]
+          },
+          "state": {
+            "enum": [
+              "高い",
+              "標準",
+              "低い",
+              "未確認"
+            ]
+          },
+          "certainty": {
+            "enum": [
+              "確認済み",
+              "一部未確認",
+              "資料不足"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counterEvidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "horse_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "number",
+          "name",
+          "base",
+          "conditions",
+          "pace",
+          "state",
+          "certainty",
+          "evidence",
+          "counterEvidence",
+          "missing",
+          "horse_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "marks": {
+      "type": "object",
+      "properties": {
+        "◎": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "maxItems": 1
+        },
+        "○": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "▲": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "△": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "☆": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "◎",
+        "○",
+        "▲",
+        "△",
+        "☆"
+      ],
+      "additionalProperties": false
+    },
+    "tie_groups": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 2,
+        "uniqueItems": true
+      }
+    },
+    "ability_gap": {
+      "type": "object",
+      "properties": {
+        "◎－○": {
+          "enum": [
+            "小",
+            "中",
+            "大",
+            null
+          ]
+        },
+        "◎－▲": {
+          "enum": [
+            "小",
+            "中",
+            "大",
+            null
+          ]
+        }
+      },
+      "required": [
+        "◎－○",
+        "◎－▲"
+      ],
+      "additionalProperties": false
+    },
+    "axis_confidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "axis_type": {
+      "enum": [
+        "勝ち切り型",
+        "2着以内型",
+        "馬券内型",
+        "位置取り不安型",
+        "相手まで",
+        "主軸不在",
+        null
+      ]
+    },
+    "handover": {
+      "type": "object",
+      "properties": {
+        "race": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "sources": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "official_check": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "evaluation_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "marks_and_groups": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "ability_gap": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "ability_and_axis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "axis_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "candidates": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "missing": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "market_audit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "confirmed_at": {
+          "type": "null"
+        },
+        "storage": {
+          "type": "null"
+        },
+        "abc_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "budget_and_odds": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "actual_purchase": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "race",
+        "sources",
+        "official_check",
+        "evaluation_version",
+        "status",
+        "marks_and_groups",
+        "ability_gap",
+        "ability_and_axis",
+        "axis_type",
+        "candidates",
+        "missing",
+        "market_audit",
+        "confirmed_at",
+        "storage",
+        "abc_status",
+        "budget_and_odds",
+        "actual_purchase"
+      ],
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "current_market_contact": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNKNOWN"
+          ]
+        },
+        "past_market_contact": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNKNOWN"
+          ]
+        },
+        "market_used": {
+          "enum": [
+            "YES",
+            "NO",
+            "UNKNOWN"
+          ]
+        },
+        "contact_details": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "verification": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "current_market_contact",
+        "past_market_contact",
+        "market_used",
+        "contact_details",
+        "verification"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "purchase_status": {
+      "const": "未判定"
+    },
+    "details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "horses",
+        "comparisons",
+        "axis",
+        "finish_evidence",
+        "place_terms",
+        "candidates",
+        "skip_reason"
+      ],
+      "properties": {
+        "horses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "horse_id",
+              "grades",
+              "main_scenario",
+              "alternative_scenario",
+              "scenario_effect"
+            ],
+            "properties": {
+              "horse_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "grades": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "base",
+                  "distance",
+                  "course",
+                  "surface",
+                  "going",
+                  "pace",
+                  "state"
+                ],
+                "properties": {
+                  "base": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "fact",
+                      "interpretation",
+                      "refs",
+                      "counter",
+                      "missing",
+                      "overlap"
+                    ],
+                    "properties": {
+                      "fact": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interpretation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "horse_id",
+                            "index"
+                          ],
+                          "properties": {
+                            "horse_id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "index": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      },
+                      "counter": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "missing": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "overlap": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "distance": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "fact",
+                      "interpretation",
+                      "refs",
+                      "counter",
+                      "missing",
+                      "overlap"
+                    ],
+                    "properties": {
+                      "fact": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interpretation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "horse_id",
+                            "index"
+                          ],
+                          "properties": {
+                            "horse_id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "index": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      },
+                      "counter": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "missing": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "overlap": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "course": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "fact",
+                      "interpretation",
+                      "refs",
+                      "counter",
+                      "missing",
+                      "overlap"
+                    ],
+                    "properties": {
+                      "fact": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interpretation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "horse_id",
+                            "index"
+                          ],
+                          "properties": {
+                            "horse_id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "index": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      },
+                      "counter": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "missing": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "overlap": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "surface": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "fact",
+                      "interpretation",
+                      "refs",
+                      "counter",
+                      "missing",
+                      "overlap"
+                    ],
+                    "properties": {
+                      "fact": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interpretation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "horse_id",
+                            "index"
+                          ],
+                          "properties": {
+                            "horse_id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "index": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      },
+                      "counter": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "missing": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "overlap": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "going": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "fact",
+                      "interpretation",
+                      "refs",
+                      "counter",
+                      "missing",
+                      "overlap"
+                    ],
+                    "properties": {
+                      "fact": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interpretation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "horse_id",
+                            "index"
+                          ],
+                          "properties": {
+                            "horse_id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "index": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      },
+                      "counter": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "missing": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "overlap": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "pace": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "fact",
+                      "interpretation",
+                      "refs",
+                      "counter",
+                      "missing",
+                      "overlap"
+                    ],
+                    "properties": {
+                      "fact": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interpretation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "horse_id",
+                            "index"
+                          ],
+                          "properties": {
+                            "horse_id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "index": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      },
+                      "counter": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "missing": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "overlap": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  },
+                  "state": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "fact",
+                      "interpretation",
+                      "refs",
+                      "counter",
+                      "missing",
+                      "overlap"
+                    ],
+                    "properties": {
+                      "fact": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interpretation": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "refs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "horse_id",
+                            "index"
+                          ],
+                          "properties": {
+                            "horse_id": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "index": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          }
+                        }
+                      },
+                      "counter": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "missing": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "overlap": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                }
+              },
+              "main_scenario": {
+                "type": "string",
+                "minLength": 1
+              },
+              "alternative_scenario": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scenario_effect": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "comparisons": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "◎－○",
+            "◎－▲"
+          ],
+          "properties": {
+            "◎－○": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fact",
+                "interpretation",
+                "refs",
+                "counter",
+                "missing",
+                "overlap"
+              ],
+              "properties": {
+                "fact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "interpretation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "horse_id",
+                      "index"
+                    ],
+                    "properties": {
+                      "horse_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "index": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                },
+                "counter": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "missing": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "overlap": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "◎－▲": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fact",
+                "interpretation",
+                "refs",
+                "counter",
+                "missing",
+                "overlap"
+              ],
+              "properties": {
+                "fact": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "interpretation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "horse_id",
+                      "index"
+                    ],
+                    "properties": {
+                      "horse_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "index": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                },
+                "counter": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "missing": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "overlap": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "axis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fact",
+            "interpretation",
+            "refs",
+            "counter",
+            "missing",
+            "overlap"
+          ],
+          "properties": {
+            "fact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "interpretation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "horse_id",
+                  "index"
+                ],
+                "properties": {
+                  "horse_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            },
+            "counter": {
+              "type": "string",
+              "minLength": 1
+            },
+            "missing": {
+              "type": "string",
+              "minLength": 1
+            },
+            "overlap": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "finish_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "horse_id",
+              "win",
+              "top2",
+              "top3"
+            ],
+            "properties": {
+              "horse_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "win": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fact",
+                  "interpretation",
+                  "refs",
+                  "counter",
+                  "missing",
+                  "overlap"
+                ],
+                "properties": {
+                  "fact": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "interpretation": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "horse_id",
+                        "index"
+                      ],
+                      "properties": {
+                        "horse_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "index": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  },
+                  "counter": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "missing": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "overlap": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "top2": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fact",
+                  "interpretation",
+                  "refs",
+                  "counter",
+                  "missing",
+                  "overlap"
+                ],
+                "properties": {
+                  "fact": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "interpretation": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "horse_id",
+                        "index"
+                      ],
+                      "properties": {
+                        "horse_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "index": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  },
+                  "counter": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "missing": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "overlap": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "top3": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fact",
+                  "interpretation",
+                  "refs",
+                  "counter",
+                  "missing",
+                  "overlap"
+                ],
+                "properties": {
+                  "fact": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "interpretation": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "horse_id",
+                        "index"
+                      ],
+                      "properties": {
+                        "horse_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "index": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  },
+                  "counter": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "missing": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "overlap": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "place_terms": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "horse_id",
+              "type",
+              "reason"
+            ],
+            "properties": {
+              "horse_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "type": {
+                "enum": [
+                  "単勝",
+                  "複勝"
+                ]
+              },
+              "reason": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "fact",
+                  "interpretation",
+                  "refs",
+                  "counter",
+                  "missing",
+                  "overlap"
+                ],
+                "properties": {
+                  "fact": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "interpretation": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "horse_id",
+                        "index"
+                      ],
+                      "properties": {
+                        "horse_id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "index": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  },
+                  "counter": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "missing": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "overlap": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "skip_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "required": [
+    "race_id",
+    "status",
+    "sections",
+    "horses",
+    "marks",
+    "tie_groups",
+    "ability_gap",
+    "axis_confidence",
+    "axis_type",
+    "handover",
+    "audit",
+    "sources",
+    "purchase_status",
+    "details"
+  ],
+  "additionalProperties": false
+}
