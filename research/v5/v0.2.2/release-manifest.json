@@ -1,0 +1,24 @@
+{
+  "version": "0.2.2",
+  "scope": "research-only",
+  "git_blobs": {
+    "research/v5/v0.2.2/validate.py": "0b8fcb423f8d334bafac8de61457696ef536a518",
+    "research/v5/v0.2.2/record_run.py": "97bd66930705454b0a445ef817bdc077ec71534d",
+    "research/v5/v0.2.2/prediction.schema.json": "cd49db0f2dd657cd2b482e9e0faddf12eecb2fcb",
+    "research/v5/v0.2.2/test_regression.py": "486c9a0705adaf2c4350336fc992d79e4fa05201",
+    "research/v5/v0.2.2/test-log.txt": "8cfcfc1abaafeebb2133973fb9688107403c573f",
+    "research/v5/v0.2.2/README.md": "f492f74c5ff65afa597d82f2b94b0921ebfb728d",
+    "research/v5/v0.2.2/R5-001-review-audit.json": "af64890116274cc5dd217e157878743c62100451",
+    "research/v5/v0.2.0/COMMON_OUTPUT.md": "bf14790c96b42cc42d35170e3fc39d3987b9aea5",
+    "research/v5/v0.2.0/P1_REFERENCE.md": "4ded8dcf3c47d1e06f5997d55ae0ee021df41d7d",
+    "research/v5/v0.2.0/P2_ABILITY.md": "b920bec07847c7c80c2a7ef7660c28cb4f706166",
+    "research/v5/prompts/P0_FULL.md": "8aa80f5627c9486e84e9f751cfb33923c96b7c3b",
+    "research/v5/prompts/build_p0.py": "678e31ff6937763f33b368528acee520d8a664f2",
+    "next/index.html": "579fda92c1bfd936e3ba911ad93899be9bf17395"
+  },
+  "formal_rules_expected_sha256": {
+    "RULES_4.5.1.md": "3bc5dd59d21542e607c76688e10c818388b3e5462618fb62d346a6d9a4963999",
+    "EVALUATION_v1.md": "8ed26b6b33186fd2da793397964f116be2243dab4996b3fdc6d549318dfd0722",
+    "RESEARCH_ABC_v1.md": "df0eab5cd74d57564ae6571fc0e5b4d2739f168f3f1f57091bd43134dfff939e"
+  }
+}
