@@ -12,6 +12,7 @@ function parse(raw,max=limit){
  value(0);ws();if(i!==s.length)throw Error('複数JSONまたは余分な文字');const p=JSON.parse(s);if(!obj(p))throw Error('オブジェクト必須');return p
 }
 function validate(p,r){
+ if(!obj(p)||!obj(r))return {errors:['対象形式不正'],warnings:[]};
  const errors=[],warnings=[],bad=(ok,msg)=>{if(!ok)errors.push(msg)}, old=p.schemaVersion==='0.10.1-draft';
  bad(old||p.schemaVersion==='0.10.2','未対応契約');
  bad(obj(p.race)&&['date','venue','number'].every(k=>p.race[k]===r[k]),'対象レース不一致');
@@ -21,17 +22,21 @@ function validate(p,r){
  bad(Object.keys(p).every(k=>allowed.includes(k)),'未知または購入関連の項目');
  bad(p.rules?.rulesVersion==='4.5.1'&&p.rules?.evaluationVersion==='v1','ルール版不一致');
  bad(p.evaluation?.status==='暫定'&&p.evaluation?.confirmedAt===null&&p.evaluation?.storage===null,'AIによる確定・保存宣言');
+ const keys=(x,ks)=>obj(x)&&Object.keys(x).every(k=>ks.includes(k));
+ for(const [k,ks] of Object.entries({race:['date','venue','number','name','surface','distance','runners','start'],rules:['rulesVersion','evaluationVersion','verification'],evaluation:['version','status','confirmedAt','storage'],abilityGap:['◎－○','◎－▲'],audit:['currentMarketContact','pastMarketContact','marketUsed','timing'],sections:Array.from({length:11},(_,i)=>String(i+1))}))bad(keys(p[k],ks),'内部項目不正 '+k);
  const hs=Array.isArray(p.horses)?p.horses:[];bad(hs.length===r.runners,'全馬頭数不一致');
  const ids=new Set(),nums=new Set(),names=new Set();
  for(const h of hs){if(!obj(h)){errors.push('馬形式不正');continue}const id=old?h.number:h.id;
+ bad(keys(h,['id','number','name','base','conditions','pace','state','certainty','evidence','counterEvidence','missing','facts','interpretations','duplicates','finishEvidence']),'馬内部項目不正');
+ bad(keys(h.conditions,['distance','course','surface','going']),'条件内部項目不正');
  bad(old?(Number.isInteger(id)||id===null):str(id),'馬識別子不正');
  if(id!==null){bad(!ids.has(id),'馬ID重複');ids.add(id)}
  bad(str(h.name)&&!names.has(h.name),'馬名不正・重複');names.add(h.name);
  if(h.number===null)warnings.push(h.name+' 馬番未定');else{bad(Number.isInteger(h.number)&&h.number>=1&&h.number<=18&&!nums.has(h.number),'馬番不正・重複');nums.add(h.number)}
  for(const g of [h.base,h.pace,h.state,...['distance','course','surface','going'].map(k=>h.conditions?.[k])]){bad(grades.includes(g),'評価区分不正');if(g==='未確認')warnings.push(h.name+' 評価未確認')}
  bad(['確認済み','一部未確認','資料不足'].includes(h.certainty),'確かさ不正');if(h.certainty!=='確認済み')warnings.push(h.name+' 資料未確認');
- for(const k of ['evidence','counterEvidence','missing'])bad(Array.isArray(h[k]),k+' 必須');
- if(!old){for(const k of ['evidence','counterEvidence','missing','facts','interpretations','duplicates'])bad(arr(h[k]),k+' 文字列配列必須');bad(obj(h.finishEvidence)&&['win','top2','top3'].every(k=>nullable(h.finishEvidence[k])),'着順別根拠必須')}
+ for(const k of ['evidence','counterEvidence','missing'])bad(arr(h[k]),k+' 必須');
+ if(!old){for(const k of ['evidence','counterEvidence','missing','facts','interpretations','duplicates'])bad(arr(h[k]),k+' 文字列配列必須');bad(keys(h.finishEvidence,['win','top2','top3'])&&['win','top2','top3'].every(k=>nullable(h.finishEvidence[k])),'着順別根拠必須')}
  }
  const used=new Set();for(const m of marks){const group=p.marks?.[m];bad(Array.isArray(group),'印群欠落 '+m);if(Array.isArray(group))for(const id of group){bad(ids.has(id)&&!used.has(id),'印参照不正・重複');used.add(id)}if(['◎','○','▲'].includes(m)&&group?.length!==1)warnings.push(m+' 単独未確定')}
  bad(obj(p.marks)&&Object.keys(p.marks).every(k=>marks.includes(k)),'未知印');
@@ -39,11 +44,13 @@ function validate(p,r){
  bad(p.axisType===null||axes.includes(p.axisType),'主軸不正');
  bad(obj(p.sections)&&Array.from({length:11},(_,i)=>String(i+1)).every(k=>nullable(p.sections[k])),'11節不足');
  bad(Array.isArray(p.sources)&&Array.isArray(p.candidates)&&Array.isArray(p.missing),'資料・候補・不足必須');
- if(!old){bad(arr(p.sources)&&arr(p.missing),'資料・不足形式');bad(nullable(p.abilityAssessment)&&nullable(p.axisConfidence)&&nullable(p.handover)&&nullable(p.placeConditions),'能力・引継ぎ形式');for(const c of p.candidates||[])bad(obj(c)&&['単勝','複勝','見送り'].includes(c.type)&&(c.type==='見送り'?c.horseId===null:ids.has(c.horseId))&&nullable(c.reason),'候補形式不正')}
+ if(!old){bad(arr(p.sources)&&arr(p.missing),'資料・不足形式');bad(nullable(p.abilityAssessment)&&nullable(p.axisConfidence)&&nullable(p.handover)&&nullable(p.placeConditions),'能力・引継ぎ形式');for(const c of Array.isArray(p.candidates)?p.candidates:[])bad(keys(c,['type','horseId','reason'])&&['単勝','複勝','見送り'].includes(c.type)&&(c.type==='見送り'?c.horseId===null:ids.has(c.horseId))&&nullable(c.reason),'候補形式不正')}
  bad(obj(p.audit)&&['currentMarketContact','pastMarketContact','marketUsed','timing'].every(k=>Object.hasOwn(p.audit,k)),'市場監査不足');
+ if(!old)for(const k of ['currentMarketContact','pastMarketContact','marketUsed'])bad(['YES','NO','UNKNOWN'].includes(p.audit?.[k]),'市場監査値不正 '+k);
  if(p.audit?.marketUsed===true||['YES','使用','使用あり','はい'].includes(p.audit?.marketUsed))errors.push('市場使用あり');
  if(p.audit?.marketUsed!=='NO'||p.audit?.currentMarketContact!=='NO'||p.audit?.pastMarketContact!=='NO')warnings.push('市場隔離未確認');
  if(!p.officialCheck||!p.sources?.length||p.missing?.length)warnings.push('公式照合・不足情報を確認');
+ if(nums.size&&Math.max(...nums)>r.runners)warnings.push('馬番が登録頭数を超過：取消・除外等を公式出馬表で確認');
  if(old)warnings.push('旧draft: 暫定保管のみ');
  return {errors,warnings:[...new Set(warnings)]}
 }
