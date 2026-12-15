@@ -25,6 +25,8 @@ test("restore archive",()=>api.validArchives({...r,evaluationImports:[item]}));
 test("duplicate archive",()=>!api.validArchives({...r,evaluationImports:[item,{...item,id:"import-2"}]}));
 test("tampered archive",()=>!api.validArchives({...r,evaluationImports:[{...item,parsed:{}}]}));
 test("legacy draft",()=>check(p=>{p.schemaVersion="0.10.1-draft";p.marks["◎"]=[1];p.marks["○"]=[2]}));
+for(const [n,mut] of [["official object",p=>p.officialCheck={budget:100}],["verification object",p=>p.rules.verification={amount:100}],["version object",p=>p.evaluation.version={amount:100}],["timing object",p=>p.audit.timing={odds:2}],["legacy nested source",p=>{p.schemaVersion="0.10.1-draft";p.marks["◎"]=[1];p.marks["○"]=[2];p.sources=[{budget:100}]}]])test(n,()=>check(mut,false));
+test("nonfinite",()=>reject('{"a":1e999}'));
 globalThis.OjiImportTestResults=results;
 if(typeof console!=="undefined"){console.log(JSON.stringify(results,null,2));if(results.some(x=>!x.pass)&&typeof process!=="undefined")process.exitCode=1}
 })();
