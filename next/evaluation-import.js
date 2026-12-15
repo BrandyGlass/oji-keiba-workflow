@@ -8,7 +8,7 @@ function parse(raw,max=limit){
  if(fenced){if((s.match(/\x60\x60\x60/g)||[]).length!==2)throw Error('複数コードブロック');s=fenced[1]}
  let i=0;const ws=()=>{while(/[ \t\r\n]/.test(s[i]||'')&&i<s.length)i++};
  function string(){ws();const start=i;if(s[i++]!=='"')throw Error('文字列不正');while(i<s.length){const ch=s[i++];if(ch==='\\'){i++;continue}if(ch==='"')return JSON.parse(s.slice(start,i))}throw Error('文字列未終了')}
- function value(depth){if(depth>64)throw Error('階層過多');ws();if(s[i]==='{'){i++;ws();const seen=new Set();if(s[i]==='}'){i++;return}while(true){const k=string();if(seen.has(k)||['__proto__','constructor','prototype'].includes(k))throw Error('重複または危険キー: '+k);seen.add(k);ws();if(s[i++]!==':')throw Error('区切り不正');value(depth+1);ws();const ch=s[i++];if(ch==='}')return;if(ch!==',')throw Error('区切り不正')}}else if(s[i]==='['){i++;ws();if(s[i]===']'){i++;return}while(true){value(depth+1);ws();const ch=s[i++];if(ch===']')return;if(ch!==',')throw Error('配列不正')}}else if(s[i]==='"')string();else{const m=s.slice(i).match(/^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/);if(!m)throw Error('JSON不正');i+=m[0].length}}
+ function value(depth){if(depth>64)throw Error('階層過多');ws();if(s[i]==='{'){i++;ws();const seen=new Set();if(s[i]==='}'){i++;return}while(true){const k=string();if(seen.has(k)||['__proto__','constructor','prototype'].includes(k))throw Error('重複または危険キー: '+k);seen.add(k);ws();if(s[i++]!==':')throw Error('区切り不正');value(depth+1);ws();const ch=s[i++];if(ch==='}')return;if(ch!==',')throw Error('区切り不正')}}else if(s[i]==='['){i++;ws();if(s[i]===']'){i++;return}while(true){value(depth+1);ws();const ch=s[i++];if(ch===']')return;if(ch!==',')throw Error('配列不正')}}else if(s[i]==='"')string();else{const m=s.slice(i).match(/^(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/);if(!m)throw Error('JSON不正');if(!['true','false','null'].includes(m[0])&&!Number.isFinite(Number(m[0])))throw Error('数値範囲不正');i+=m[0].length}}
  value(0);ws();if(i!==s.length)throw Error('複数JSONまたは余分な文字');const p=JSON.parse(s);if(!obj(p))throw Error('オブジェクト必須');return p
 }
 function validate(p,r){
@@ -24,6 +24,8 @@ function validate(p,r){
  bad(p.evaluation?.status==='暫定'&&p.evaluation?.confirmedAt===null&&p.evaluation?.storage===null,'AIによる確定・保存宣言');
  const keys=(x,ks)=>obj(x)&&Object.keys(x).every(k=>ks.includes(k));
  for(const [k,ks] of Object.entries({race:['date','venue','number','name','surface','distance','runners','start'],rules:['rulesVersion','evaluationVersion','verification'],evaluation:['version','status','confirmedAt','storage'],abilityGap:['◎－○','◎－▲'],audit:['currentMarketContact','pastMarketContact','marketUsed','timing'],sections:Array.from({length:11},(_,i)=>String(i+1))}))bad(keys(p[k],ks),'内部項目不正 '+k);
+ for(const [k,v] of Object.entries({officialCheck:p.officialCheck,verification:p.rules?.verification,version:p.evaluation?.version,timing:p.audit?.timing}))bad(v===undefined||nullable(v),'監査項目形式不正 '+k);
+ if(old){bad(arr(p.sources)&&arr(p.missing),'旧資料形式不正');bad(Array.isArray(p.candidates)&&p.candidates.every(x=>str(x)||keys(x,['type','horseId','reason'])&&['単勝','複勝','見送り'].includes(x.type)&&nullable(x.reason)&&(x.horseId===null||Number.isInteger(x.horseId))),'旧候補形式不正')}
  const hs=Array.isArray(p.horses)?p.horses:[];bad(hs.length===r.runners,'全馬頭数不一致');
  const ids=new Set(),nums=new Set(),names=new Set();
  for(const h of hs){if(!obj(h)){errors.push('馬形式不正');continue}const id=old?h.number:h.id;
