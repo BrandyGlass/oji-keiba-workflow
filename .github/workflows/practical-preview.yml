@@ -15,6 +15,7 @@ jobs:
         with:
           node-version: '22'
       - run: node next/test-evaluation-import.js
+      - run: node next/test-raw-response.cjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: node next/test-preview-browser.cjs
